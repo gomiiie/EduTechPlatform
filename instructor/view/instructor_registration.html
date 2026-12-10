@@ -64,10 +64,6 @@
  <td><input class="field" type="text" id="phone" name="phone" size="30" placeholder="+880 1XXXXXXXXX"> <div id="phone_error"></div> </td>
 </tr>
 
-<tr>
- <td> <label for="nationality"> Nationality:</label> </td>
- <td colspan="3"> <input class="field" type="text" id="nationality" name="nationality" size="30" placeholder="e.g. Bangladeshi"> <div id="nationality_error"></div> </td>
-</tr>
 
 <tr>
  <td> <label for="present_address"> Present Address: </label> </td>
@@ -79,125 +75,18 @@
 </fieldset>
 
 <fieldset>
-<legend>Professional Information</legend>
-<table align="center">
-
-<tr>
- <td> <label for="title">Professional Title *:</label> </td>
- <td> <input class="field" type="text" id="title" name="title" size="30" placeholder="e.g. Senior Web Developer"> <div id="title_error"></div> </td>
- <td> <label for="expertise">Area of Expertise *:</label> </td>
- <td>
- <input class="field" list="expertise_list" id="expertise" name="expertise" size="24" placeholder="Select or type your field">
-  <datalist id="expertise_list">
-   <option value="Web Development">
-   <option value="Programming">
-   <option value="Data Science">
-   <option value="Networking">
-   <option value="Business">
-  <option value="Finance">
-   <option value="Design">
-  <option value="Mathematics">
-  <option value="Science">
-  <option value="Language">
-  <option value="Health">
-  <option value="Arts">
-</datalist>
- <div id="expertise_error"></div>
-</td>
-</tr>
-
-<tr>
-<td> <label for="experience">Years of Experience *: </label> </td>
-<td> <input class="field" type="number" id="experience" name="experience"> <div id="experience_error"></div> 
-</td>
-
-<td> <label for="price">Expected Course Price: </label> </td>
-<td> BDT <input class="field" type="text" id="price" name="price" step="100"> <div id="price_error"></div> </td>
-</tr>
-
-<tr>
- <td>Teaching Mode:</td>
-<td>
-<input type="radio" id="online" name="teaching_mode" value="Online">
-<label for="online"> Online </label>
-  &nbsp;&nbsp;
-<input type="radio" id="recorded" name="teaching_mode" value="Recorded">
-<label for="recorded">Recorded</label>
-  &nbsp;&nbsp;
-<input type="radio" id="both" name="teaching_mode" value="Both">
-<label for="both">Both</label>
-</td>
-<td> <label for="availability">Weekly Availability (hours):</label> </td>
-<td> <input class="field" type="number" id="availability" name="availability" value="10"> 
-  <span class="hint">hours per week (1 - 40)</span> 
-  <div id="availability_error"></div> 
-</td>
-</tr>
-
-<tr>
-<td> <label for="bio"> Short Bio: </label> </td>
-<td colspan="3"><textarea class="field" id="bio" name="bio" rows="8" cols="90" placeholder="Tell students about yourself"></textarea> <div id="bio_error"></div> </td>
-</tr>
-</table>
-</fieldset>
-
-
-<fieldset>
-<legend>Education Information </legend>
-<table align="center">
-<tr>
-<td> <label for="qualification"> Highest Qualification: </label> </td>
-<td>
- <select class="field" id="qualification" name="qualification">
-   <option value="Bachelor">Bachelor </option>
-   <option value="Master"> Master</option>
-   <option value="PhD"> PhD </option>
-   <option value="Other"> Other </option>
- </select>
-</td>
-
-<td> <label for="subject"> Field of Study: </label> </td>
-<td> <input class="field" type="text" id="subject" name="subject" size="30"> <div id="subject_error"></div> </td>
-</tr>
-
-<tr>
- <td> <label for="university"> University: </label> </td>
- <td> <input class="field" type="text" id="university" name="university" size="30"> <div id="university_error"></div> 
- </td>
-
- <td> <label for="passing_year">Passing Year: </label></td>
- <td> <input class="field" id="passing_year" name="passing_year"> <div id="passing_year_error"></div> </td>
-</tr>
-</table>
-</fieldset>
-
-<fieldset>
 <legend>Documents </legend>
 <table align="center">
 <tr>
 <td> <label for="cv"> Upload CV *: </label> </td>
 <td> <input type="file" id="cv" name="cv"> <div id="cv_error"></div> </td>
-<td> <label for="photo">Photo *: </label></td>
-<td> <input type="file" id="photo" name="photo" accept="image/*"> <div id="photo_error"></div> </td>
-</tr>
-<tr>
-<td> <label for="id_type">ID Type: </label> </td>
-<td>
-<select class="field" id="id_type" name="id_type">
-<option value="NID">NID </option>
-<option value="Passport"> Passport </option>
-<option value="Driving License">Driving License</option>
-</select>
-</td>
-<td> <label for="id_file">Upload ID *:</label> </td>
-<td> <input type="file" id="id_file" name="id_file"> <div id="id_file_error"></div> </td>
-</tr>
-<tr>
 <td> <label for="certificate"> Certificate *: </label> </td>
 <td> <input type="file" id="certificate" name="certificate"> <div id="certificate_error"></div> </td>
+</tr>
+<tr>
 <td> <label for="portfolio"> Portfolio / LinkedIn Link: </label> </td>
-<td> <input class="field" type="text" id="portfolio" name="portfolio" size="30" placeholder="https://"> <span class="hint">(optional)</span> 
-  <div id="portfolio_error"></div> 
+<td colspan="3"> <input class="field" type="text" id="portfolio" name="portfolio" size="40" placeholder="https://"> <span class="hint">(optional)</span>
+  <div id="portfolio_error"></div>
 </td>
 </tr>
 </table>
@@ -228,7 +117,7 @@
  <p> &copy; EduTech Platform. All rights reserved. </p>
 </footer>
 
-<script src="js/instructor_registration.js"></script>  
+<script src="../js/instructor_registration.js"></script>  
 
 </body>
 </html>

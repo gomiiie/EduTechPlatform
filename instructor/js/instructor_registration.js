@@ -1,9 +1,6 @@
-// Instructor Registration Form Validation
-
-//Restricted Usernames
 const takenUsernames = ["admin", "instructor", "teacher", "customer_support"];
 
-// Show (or clear) a red message under a field
+
 function setMessage(id, message) {
   let box = document.getElementById(id + "_error");
   box.innerHTML = message;
@@ -11,10 +8,10 @@ function setMessage(id, message) {
   box.style.fontSize = "0.85rem";
 }
 
-//---Account details -----
+
 
 function validateEmail() {
-  let email = document.getElementById("email").value.trim(); //remove space s-e
+  let email = document.getElementById("email").value.trim(); 
   if (email == "") {
     setMessage("email", "Email cannot be empty");
     return false;
@@ -93,13 +90,17 @@ function validateConfirmPassword() {
   return true;
 }
 
-// When the password changes, check the confirm box again
-function passwordChanged() {
+
+function passwordChanged() { // When the password changes, check the confirm box again
   validatePassword();
   if (document.getElementById("confirm_password").value != "") {
     validateConfirmPassword();
   }
 }
+
+
+
+
 
 // Personal details TextField
 
@@ -117,7 +118,7 @@ function validateName() {
   return true;
 }
 
-// DOB
+
 function validateDob() {
   let dob = document.getElementById("dob").value;
   if (dob == "") {
@@ -137,7 +138,7 @@ function validateDob() {
   return true;
 }
 
-//Phone: format +880 1XXXXXXXXX (with a space)
+
 function validatePhone() {
   let phone = document.getElementById("phone").value.trim();
   if (phone == "") {
@@ -167,11 +168,7 @@ function validateLetters(id, label) {
   return true;
 }
 
-function validateNationality() {
-  return validateLetters("nationality", "Nationality");
-}
 
-//address :10 to 200 characters
 function validateAddress(id) {
   let address = document.getElementById(id).value.trim();
   if (address != "" && address.length < 10) {
@@ -194,145 +191,12 @@ function validatePermanentAddress() {
   return validateAddress("permanent_address");
 }
 
-// --------Professional information----------
 
-function validateTitle() {
-  let title = document.getElementById("title").value.trim();
-  if (title == "") {
-    setMessage("title", "Professional title cannot be empty");
-    return false;
-  }
-  if (title.length < 3 || !/^[A-Za-z .&-]+$/.test(title)) {
-    setMessage("title", "Title must be at least 3 characters and contain only letters");
-    return false;
-  }
-  setMessage("title", "");
-  return true;
-}
 
-function validateExpertise() {
-  let expertise = document.getElementById("expertise").value.trim();
-  if (expertise == "") {
-    setMessage("expertise", "Area of expertise cannot be empty");
-    return false;
-  }
-  if (!/^[A-Za-z .&-]+$/.test(expertise)) {
-    setMessage("expertise", "Area of expertise should contain only letters");
-    return false;
-  }
-  setMessage("expertise", "");
-  return true;
-}
 
-function validateExperience() {
-  let text = document.getElementById("experience").value;
-  let years = Number(text);
-  if (text == "") {
-    setMessage("experience", "Years of experience cannot be empty");
-    return false;
-  }
-  if (isNaN(years) || years % 1 !== 0) {
-    setMessage("experience", "Experience must be a whole number");
-    return false;
-  }
-  if (years < 0 || years > 50) {
-    setMessage("experience", "Experience must be between 0 and 50 years");
-    return false;
-  }
-  setMessage("experience", "");
-  return true;
-}
 
-// optional: expected salary
-function validatePrice() {
-  let text = document.getElementById("price").value;
-  let price = Number(text);
-  if (text == "") {
-    setMessage("price", ""); //as optional so it can be empty
-    return true;
-  }
-  if (isNaN(price) || price < 0) {
-    setMessage("price", "Price must be a positive number");
-    return false;
-  }
-  if (price % 100 !== 0) {
-    setMessage("price", "Price must be in multiples of 100 (e.g. 2500)");
-    return false;
-  }
-  if (price > 10000) {
-    setMessage("price", "Price must not be more than 10000 BDT");
-    return false;
-  }
-  setMessage("price", "");
-  return true;
-}
+// Documents TextField
 
-//optional: weekly hours, 1 to 40
-function validateAvailability() {
-  let text = document.getElementById("availability").value;
-  let hours = Number(text);
-  if (text == "") {                 //as optional, can be empty
-    setMessage("availability", "");
-    return true;
-  }
-  if (isNaN(hours) || hours % 1 !== 0) {
-    setMessage("availability", "Hours must be a whole number");
-    return false;
-  }
-  if (hours < 1 || hours > 40) {
-    setMessage("availability", "Hours must be between 1 and 40");
-    return false;
-  }
-  setMessage("availability", "");
-  return true;
-}
-
-// bio 20 to 500 characters (optional)
-function validateBio() {
-  let bio = document.getElementById("bio").value.trim();
-  if (bio != "" && bio.length < 20) {
-    setMessage("bio", "Bio must be at least 20 characters");
-    return false;
-  }
-  if (/^[0-9]+$/.test(bio)) {
-    setMessage("bio", "Bio cannot contain only numbers");
-    return false;
-  }
-  if (bio.length > 500) {
-    setMessage("bio", "Bio must not be more than 500 characters");
-    return false;
-  }
-  setMessage("bio", "");
-  return true;
-}
-
-// -------------Education information-----------------------
-
-function validateSubject() {
-  return validateLetters("subject", "Field of study");
-}
-
-function validateUniversity() {
-  return validateLetters("university", "University");
-}
-
-function validatePassingYear() {
-  let text = document.getElementById("passing_year").value;
-  let year = Number(text);
-  if (text == "") {
-    setMessage("passing_year", "");
-    return true;
-  }
-  if (isNaN(year) || year % 1 !== 0 || year < 1970 || year > 2026) {
-    setMessage("passing_year", "Passing year must be between 1970 and 2026");
-    return false;
-  }
-  setMessage("passing_year", "");
-  return true;
-}
-
-// ----------Documents TextField------------------------------------
-//optional; Portfolio
 function validatePortfolio() {
   let link = document.getElementById("portfolio").value.trim();
   if (link != "" && !/^https?:\/\/[A-Za-z0-9.-]+\.[A-Za-z]{2,}(\/.*)?$/.test(link)) {
@@ -343,7 +207,7 @@ function validatePortfolio() {
   return true;
 }
 
-// Required files(many use): a file must be chosen and its name must end with an valid type
+
 function validateFile(id, label, pattern, message) {
   let file = document.getElementById(id).value;
   if (file == "") {
@@ -362,14 +226,6 @@ function validateCv() {
   return validateFile("cv", "CV", /\.(pdf|doc|docx)$/i, "CV must be a PDF or Word file");
 }
 
-function validatePhoto() {
-  return validateFile("photo", "Photo", /\.(jpg|jpeg|png|HEIC)$/i, "Photo must be a JPG, PNG or HEIC image");
-}
-
-function validateIdFile() {
-  return validateFile("id_file", "ID", /\.(pdf|jpg|jpeg|png|HEIC)$/i, "ID must be a PDF, JPG, PNG or HEIC file");
-}
-
 function validateCertificate() {
   return validateFile("certificate", "Certificate", /\.(doc|docx|pdf|jpg|jpeg|png|HEIC)$/i, "Certificate must be a PDF,DOCX, DOC, JPG or PNG or HEIC file");
 }
@@ -383,7 +239,8 @@ function validateTerms() {
   return true;
 }
 
-// ---------- All fields: id + the function that checks it ----------
+
+
 
 const fields = [ 
   { id: "email", check: validateEmail }, //property -> id: go the element , check: check function
@@ -393,38 +250,26 @@ const fields = [
   { id: "name", check: validateName },
   { id: "dob", check: validateDob },
   { id: "phone", check: validatePhone },
-  { id: "nationality", check: validateNationality },
   { id: "present_address", check: validatePresentAddress },
   { id: "permanent_address", check: validatePermanentAddress },
-  { id: "title", check: validateTitle },
-  { id: "expertise", check: validateExpertise },
-  { id: "experience", check: validateExperience },
-  { id: "price", check: validatePrice },
-  { id: "availability", check: validateAvailability },
-  { id: "bio", check: validateBio },
-  { id: "subject", check: validateSubject },
-  { id: "university", check: validateUniversity },
-  { id: "passing_year", check: validatePassingYear },
   { id: "portfolio", check: validatePortfolio },
   { id: "cv", check: validateCv },
-  { id: "photo", check: validatePhoto },
-  { id: "id_file", check: validateIdFile },
   { id: "certificate", check: validateCertificate },
   { id: "terms", check: validateTerms }
 ];
 
-// Runs when the form is submitted: false stops sending, true sends the form
+
 function validateForm() {
   let errors = 0;
   for (let i = 0; i < fields.length; i++) {
-    if (!fields[i].check()) { //count increase if return false
+    if (!fields[i].check()) { 
       errors++;
     }
   }
 
   let message = document.getElementById("form_message");
   if (errors > 0) {
-    console.log("Registration errors: " + errors); //write in console for debuging (to dev)
+    console.log("Registration errors: " + errors); 
     message.innerHTML = "Please fix the " + errors + " error(s) shown above.";
     message.style.color = "red";
     return false;
@@ -436,21 +281,23 @@ function validateForm() {
   return true;
 }
 
-// Clear Form button: remove all messages
+
 function clearMessages() {
   for (let i = 0; i < fields.length; i++) {
-    setMessage(fields[i].id, ""); //set empty mesage to each id for remove all mesage
+    setMessage(fields[i].id, ""); 
   }
   document.getElementById("form_message").innerHTML = "";
 }
 
-// ------------------------------------- Events-----------------------------
 
-document.getElementById("registration_form").onsubmit = validateForm; // submit to validateForm() function
-document.getElementById("clear_btn").onclick = clearMessages; // reset to clearMessage() function
 
-// change event: check a field as soon as the user finishes editing it
+//Events
+
+document.getElementById("registration_form").onsubmit = validateForm; 
+document.getElementById("clear_btn").onclick = clearMessages;
+
+
 for (let i = 0; i < fields.length; i++) {
-  document.getElementById(fields[i].id).onchange = fields[i].check; //onchange handler to trigger JS
+  document.getElementById(fields[i].id).onchange = fields[i].check; 
 }
 document.getElementById("password").onchange = passwordChanged;
