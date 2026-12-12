@@ -30,7 +30,8 @@ function validName() {
             return false;
         }
     }
-    nameE.innerHTML = "";
+    nameE.style.color = "green";
+    nameE.innerHTML = "Correct Name";
     return true;
 }
 
@@ -77,14 +78,14 @@ function validAge() {
     }
     else {
         console.log(age);
-        dobE.innerHTML = "You must be at least 13";
+        dobE.innerHTML = "You must be at least 13 years old";
         return false;
     }
 }
 
 function validPW() {
 
-    var flag = true;
+    let flag = true;
     const pw = document.getElementById("pwBox").value;
     const cpw = document.getElementById("cpwBox").value;
 
@@ -185,6 +186,8 @@ function validateForm() {
 
 document.getElementById("dobBox").addEventListener("change", validAge);
 document.getElementById("nameBox").addEventListener("keyup", validName);
+document.getElementById("telBox").addEventListener("keyup", validNum);
+document.getElementById("pwBox").addEventListener("change", validPW);
 document.getElementById("cpwBox").addEventListener("change", validPW);
 
 const boxes = document.getElementsByClassName("interest-cbox");
