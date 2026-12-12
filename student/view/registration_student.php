@@ -19,7 +19,7 @@
             echo "</ul></div>";
         }
         ?>
-        <form action="../../commonui/view/login_success_message.html" method = "post" onsubmit="return validateForm()">
+        <form action= "" method = "post" onsubmit="return validateForm()">
             <fieldset>
                 <legend>Account Information</legend>
                     <div class = "form-group">

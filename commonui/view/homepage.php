@@ -16,7 +16,7 @@
             <a href = "#categories">Categories</a>
             <a href = "#join">Join Us</a>
             <a href = "#why">Why EduTech</a>
-            <a href = "login.html">Login</a>
+            <a href = "login.php">Login</a>
         </nav>
 
         <div id = "main">
@@ -24,8 +24,8 @@
             <p class = "intro">Thousands of lessons, quizzes, and courses from expert instructors, all in one place.</p>
             
             <div class = "button-group">
-                <a href = "../../student/view/registration_student.html" class = "buttons">Get Started</a>
-                <a href = "login.html" class = "buttons">Login</a>
+                <a href = "../../student/view/registration_student.php" class = "buttons">Get Started</a>
+                <a href = "login.php" class = "buttons">Login</a>
             </div>
             <br id = "courses">
 
@@ -65,22 +65,22 @@
                 <div class = "reg-card">
                     <h3>Student</h3>
                     <p>Browse courses, enroll, learn, take quizzes, and track your progress.</p>
-                    <a href = "../../student/view/registration_student.html">Sign up as Student -></a>
+                    <a href = "../../student/view/registration_student.php">Sign up as Student -></a>
                 </div>
                 <div class = "reg-card">
                     <h3>Instructor</h3>
                     <p>Create courses, add lessons, and share your knowledge and experience.</p>
-                    <a href = "../../instructor/view/instructor_registration.html">Sign up as Instructor -></a>
+                    <a href = "../../instructor/view/instructor_registration.php">Sign up as Instructor -></a>
                 </div>
                 <div class = "reg-card">
                     <h3>Admin</h3>
                     <p>Manage users, approve courses, and oversee the platform.</p>
-                    <a href = "../../admin/view/admin_registration.html">Admin Registration -></a>
+                    <a href = "../../admin/view/admin_registration.php">Admin Registration -></a>
                 </div>
                 <div class = "reg-card">
                     <h3>Customer Support</h3>
                     <p>Help users by handling tickets, providing support and managing FAQs.</p>
-                    <a href = "../../customer_support/view/customer_support_agent_registration.html">Support Registration -></a>
+                    <a href = "../../customer_support/view/customer_support_agent_registration.php">Support Registration -></a>
                 </div>
 
             </div>

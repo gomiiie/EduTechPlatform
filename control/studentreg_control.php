@@ -78,7 +78,7 @@ if (isset($_POST["submit"])) {
     
 
     if (empty($errors)) {
-        header("Location: ../commonui/submit.php");
+        header("Location: ../../commonui/view/login_success_message.html");
     }
 }
 ?>
