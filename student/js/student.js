@@ -130,7 +130,7 @@ function validInt() {
 
         }
     }
-    cbE.innerHTML = "Please select at least one interest"
+    cbE.innerHTML = "Please select at least one interest";
     return false;
 }
 
