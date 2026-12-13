@@ -1,3 +1,5 @@
+<?php include "../../control/instructorreg_control.php"?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +18,17 @@
 <h2 align="center"> Instructor Registration Form </h2>
 <p align="center">Please fill in the form below to create your instructor account. Fields marked with * are required. </p>
 
-<form id="registration_form" action="registration_complete.html" method="post" novalidate>
+<?php
+if (!empty($errors)) {
+    echo '<div style="color: red; font-size: 0.9rem;"><ul>';
+    foreach ($errors as $error) {
+        echo "<li>" . htmlspecialchars($error) . "</li>";
+    }
+    echo "</ul></div>";
+}
+?>
+
+<form id="registration_form" action="" method="post" enctype="multipart/form-data" novalidate>
 
 <fieldset>
 <legend> Account Details </legend>
@@ -103,9 +115,9 @@
 
 <center>
 <div class="button-row">
- <input class="btn" type="submit" value="Register as Instructor">
+ <input class="btn" type="submit" name="submit" value="Register as Instructor">
  <input class="btn btn-secondary" type="reset" id="clear_btn" value="Clear Form">
- <a class="btn btn-secondary" href="../../commonui/view/homepage.html"> Go Back </a>
+ <a class="btn btn-secondary" href="../../commonui/view/homepage.php"> Go Back </a>
 </div>
 </center>
 
