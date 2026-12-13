@@ -110,7 +110,7 @@
         <div class = "button-group">
             <input name = "submit" type="submit" value="Submit" id = "btn-login" class = "buttons">
             <input type="reset" value="Reset" id = "btn-reset" class = "buttons">
-            <a href="../../commonui/view/homepage.html" id = "btn-back" class = "buttons"> Go Back </a>
+            <a href="../../commonui/view/homepage.php" id = "btn-back" class = "buttons"> Go Back </a>
         </div>
         </form>
         <script src = "../js/student.js"></script>

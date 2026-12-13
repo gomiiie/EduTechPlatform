@@ -1,3 +1,4 @@
+<?php include "../../control/login_control.php"?>
 <!DOCTYPE html>
 
 <html>
@@ -15,11 +16,20 @@
             <br>
             <h2 class = "center low-top-margin">Login</h2>
             <p class = "center low-top-margin">Back to learn some more? Please enter your login details to access your account. </p>
-            <form name = "login" action = "login_success_message.html" method = "post" onsubmit="return validateForm()">
+            <?php
+            if (!empty($errors)) {
+                echo '<div class="error-box"><ul>';
+                foreach ($errors as $error) {
+                    echo "<li>" . htmlspecialchars($error) . "</li>";
+                }
+                echo "</ul></div>";
+            }
+            ?>
+            <form name = "login" action = "" method = "post" onsubmit="return validateForm()">
                 <fieldset>
                     <div class = "form-group">
                         <label>User Type:</label>
-                        <select id = "userTypeSelect" class = "fillup center">
+                        <select name = "userType" id = "userTypeSelect" class = "fillup center">
                             <option value=""> -- Select User Type -- </option>
                             <option value="Student">Student</option>
                             <option value="Instructor">Instructor</option>
@@ -31,7 +41,7 @@
 
                     <div class = "form-group">
                         <label for="email">Email:</label>
-                        <input id = "emailBox" type="text" class = "fillup" size="30" placeholder="Enter your email">
+                        <input name = "email" id = "emailBox" type="text" class = "fillup" size="30" placeholder="Enter your email">
                         <p id = "emailError" class = "error"></p>
                     </div>
 
@@ -43,9 +53,9 @@
                 </fieldset>
 
                 <div class = "button-group">
-                    <input type="submit" class = "buttons" value="Login">
+                    <input name = "submit" type="submit" class = "buttons" value="Login">
                     <input type="reset" class = "buttons" value="Clear Form">
-                    <a class = "buttons" href="homepage.html">Go Back</a>
+                    <a class = "buttons" href="homepage.php">Go Back</a>
                 </div>
             </form>
         </div>
