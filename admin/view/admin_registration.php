@@ -1,3 +1,5 @@
+<?php include "../../control/adminreg_control.php"; ?>
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -9,7 +11,17 @@
         <h2>Admin Registration</h2>
         <p style="text-align: center;">Please fill in the form below. Fields marked with * are required.</p>
 
-        <form id="adminRegForm" novalidate>
+        <?php
+        if (!empty($errors)) {
+            echo '<div class="error-box"><ul>';
+            foreach ($errors as $error) {
+                echo "<li>" . htmlspecialchars($error) . "</li>";
+            }
+            echo "</ul></div>";
+        }
+        ?>
+
+        <form id="adminRegForm" action="" method="post" novalidate>
             <fieldset>
                 <legend>Account Information</legend>
 
@@ -17,24 +29,24 @@
                     <tr>
                         <td><label for="fullName">Full Name *:</label></td>
                         <td>
-                            <input type="text" id="fullName" placeholder="e.g. Md. Sifat">
+                            <input type="text" name="fullName" id="fullName" placeholder="e.g. Md. Sifat">
                             <br><span id="fullNameErr" style="color: red;"></span>
                         </td>
                         <td><label for="regEmail">Email *:</label></td>
                         <td>
-                            <input type="text" id="regEmail" placeholder="you@example.com">
+                            <input type="text" name="email" id="regEmail" placeholder="you@example.com">
                             <br><span id="regEmailErr" style="color: red;"></span>
                         </td>
                     </tr>
                     <tr>
                         <td><label for="regPassword">Password *:</label></td>
                         <td>
-                            <input type="password" id="regPassword" placeholder="Min 6 chars, 1 number, 1 uppercase, 1 special">
+                            <input type="password" name="password" id="regPassword" placeholder="Min 6 chars, 1 number, 1 uppercase, 1 special">
                             <br><span id="regPasswordErr" style="color: red;"></span>
                         </td>
                         <td><label for="confirmPassword">Confirm Password *:</label></td>
                         <td>
-                            <input type="password" id="confirmPassword" placeholder="Re-enter your password">
+                            <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Re-enter your password">
                             <br><span id="confirmPasswordErr" style="color: red;"></span>
                         </td>
                     </tr>
@@ -48,12 +60,12 @@
                     <tr>
                         <td><label for="adminId">Admin ID *:</label></td>
                         <td>
-                            <input type="text" id="adminId" placeholder="e.g. ADM-1234">
+                            <input type="text" name="adminId" id="adminId" placeholder="e.g. ADM-1234">
                             <br><span id="adminIdErr" style="color: red;"></span>
                         </td>
                         <td><label for="department">Department *:</label></td>
                         <td>
-                            <select id="department">
+                            <select name="department" id="department">
                                 <option value="">Select</option>
                                 <option value="Operations">Operations</option>
                                 <option value="Content">Content</option>
@@ -72,7 +84,7 @@
                     <tr>
                         <td><label for="accessCode">Admin Access Code *:</label></td>
                         <td>
-                            <input type="password" id="accessCode" placeholder="8 letters/digits" maxlength="8">
+                            <input type="password" name="accessCode" id="accessCode" placeholder="8 letters/digits" maxlength="8">
                             <br><span id="accessCodeErr" style="color: red;"></span>
                         </td>
                     </tr>
@@ -81,7 +93,7 @@
 
             <br>
 
-            <input type="submit" value="Register">
+            <input type="submit" name="submit" value="Register">
             <input type="reset" value="Reset">
 
             <br><br>
