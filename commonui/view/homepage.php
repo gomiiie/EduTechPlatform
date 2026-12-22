@@ -1,3 +1,22 @@
+<?php
+session_start();
+
+if (isset($_SESSION["email"]) && isset($_SESSION["role"])) {
+    $role = $_SESSION["role"];
+
+    if ($role === "student") {
+        header("Location: ../../student/view/student_dashboard.php");
+        exit;
+    } elseif ($role === "instructor") {
+        header("Location: ../../instructor/view/instructor_dashboard.php");
+        exit;
+    } elseif ($role === "admin") {
+        header("Location: ../../admin/view/admin_dashboard.php");
+        exit;
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html>
     <head>

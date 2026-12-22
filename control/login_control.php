@@ -1,18 +1,20 @@
 <?php
 
+session_start();
+
 $errors = array();
 
 if (isset($_POST["submit"])) {
 
-    $userType = trim($_POST["userType"] ?? "");
+    $role = trim($_POST["role"] ?? "");
     $email = trim($_POST["email"] ?? "");
     $pw = $_POST["password"] ?? "";
 
     $types = ["Student", "Instructor", "Admin", "Customer Support"];
 
-    if (empty($userType)) {
+    if (empty($role)) {
         $errors[] = "Please select a user type";
-    } elseif (!in_array($userType, $types)) {
+    } elseif (!in_array($role, $types)) {
         $errors[] = "Invalid user type";
     }
 
@@ -30,7 +32,15 @@ if (isset($_POST["submit"])) {
     }
 
     if (empty($errors)) {
-        header("Location: login_success_message.html");
+        $_SESSION["role"] = $role;
+        $_SESSION["email"] = $email;
+
+        if ($userType === "Student") {
+            header("Location: ../../student/view/dashboard_student.php");
+        } else {
+            header("Location: login_success_message.html");
+        }
+        exit;
     }
 }
 ?>

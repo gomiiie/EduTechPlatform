@@ -1,4 +1,6 @@
 <?php
+include __DIR__ . "/../model/student_db.php";
+session_start();
 
 $nameErr = $pwErr = $emailErr = $phoneErr = $dobErr = "";
 $errors = array();
@@ -7,28 +9,20 @@ if (isset($_POST["submit"])) {
 
     $name = trim($_POST["name"] ?? "");
     $phone = trim($_POST["phone"] ?? "");
-    $dob = trim($_POST["age"] ?? "");
-    $pw = trim($_POST["passowrd"] ?? "");
-    $cpw = trim($_POST["cpassowrd"] ?? "");
+    $dob = trim($_POST["dob"] ?? "");
+    $pw = trim($_POST["password"] ?? "");
+    $cpw = trim($_POST["cpassword"] ?? "");
     $email = trim($_POST["email"] ?? "");
     
-
-
     $int = [];
     if (isset($_POST["intP"])) $int[] = "Programming";
     if (isset($_POST["intD"])) $int[] = "Design";
     if (isset($_POST["intB"])) $int[] = "Business";
     if (isset($_POST["intS"])) $int[] = "Science";
 
-
-
-
     if (empty($name)) {
         $errors[] = "Name must not be empty or contain only spaces.";    
-    }    
-    elseif (!ctype_alpha($name)) {
-        $errors[] = "Name must contain only English characters.";
-    }
+    }  
 
     if (!ctype_digit($phone)) {
         $errors[] = "Phone must only contain numbers";
@@ -75,10 +69,27 @@ if (isset($_POST["submit"])) {
         $errors[] = "Please select at least one interest";
     }
 
-    
-
     if (empty($errors)) {
-        header("Location: ../../commonui/view/login_success_message.html");
+        $mydb = new mydb();
+        $connobj = $mydb -> openConn();
+        if ($mydb->exists($connobj, "user", $email)) 
+            {
+                $errors[] = "User already exists";
+            }
+        else
+            {
+                if ($mydb->register($connobj,"user",$name,$email,password_hash($pw, CRYPT_SHA256),$dob,$phone))
+                    {
+                        $mydb->closeConn($connobj);
+                        $_SESSION["email"]=$email;
+                        header("Location: ../../student/view/dashboard_student.php");
+                    }
+                else
+                    {
+                        $errors[] = "DB error";
+                    }
+            }
+
     }
 }
 ?>
