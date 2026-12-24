@@ -54,6 +54,9 @@ if (isset($_POST["submit"])) {
     if (empty($pw)) {
         $errors[] = "Password cannot be empty";
     }
+    elseif (strlen($pw) < 8) {
+        $errors[] = "Password must be at least 8 characters";
+    }
     elseif (str_contains($pw, " ")) {
         $errors[] = "Password cannot contain spaces";
     }
@@ -81,8 +84,8 @@ if (isset($_POST["submit"])) {
                 if ($mydb->register($connobj,"user",$name,$email,password_hash($pw, CRYPT_SHA256),$dob,$phone))
                     {
                         $mydb->closeConn($connobj);
-                        $_SESSION["email"]=$email;
-                        header("Location: ../../student/view/dashboard_student.php");
+                        header("Location: ../../commonui/view/login.php");
+                        exit;
                     }
                 else
                     {

@@ -1,4 +1,6 @@
 <?php
+include __DIR__ . "/../model/instructor_db.php";
+session_start();
 
 $errors = array();
 $takenUsernames = array("admin", "instructor", "teacher", "customer_support");
@@ -120,6 +122,14 @@ if (isset($_POST["submit"])) {
         $errors[] = "Enter a valid link starting with http:// or https://";
     }
 
+    // the model puts text straight into SQL, so these characters are not allowed
+    foreach ([$present, $permanent] as $text) {
+        if (str_contains($text, "'") || str_contains($text, "\\")) {
+            $errors[] = "Address cannot contain ' or \\";
+            break;
+        }
+    }
+
     //CV
     if (empty($cv)) {
         $errors[] = "CV is required";
@@ -142,8 +152,31 @@ if (isset($_POST["submit"])) {
     }
 
     if (empty($errors)) {
-        header("Location: registration_complete.html");
-        exit;
+        // ---- save in the database (model) ----
+        $mydb = new mydb();
+        $conobj = $mydb->openConn();
+
+        if ($mydb->exists($conobj, "user", $email)) {
+            $errors[] = "This email is already registered";
+        }
+        else {
+            // save the uploaded files in the uploads folder
+            move_uploaded_file($_FILES["cv"]["tmp_name"], "../../uploads/cv_" . time() . basename($cv));
+            move_uploaded_file($_FILES["certificate"]["tmp_name"], "../../uploads/cert_" . time() . basename($certificate));
+
+            $gender = strtolower(trim($_POST["gender"] ?? ""));
+            $saved = $mydb->register($conobj, "user", $name, $email, password_hash($pw, PASSWORD_DEFAULT), $dob, $phone, $gender, $present, $permanent, $portfolio);
+
+            if ($saved) {
+                $mydb->closeConn($conobj);
+                header("Location: ../../commonui/view/login.php");
+                exit;
+            }
+            else {
+                $errors[] = "Registration failed. Please try again";
+            }
+        }
+        $mydb->closeConn($conobj);
     }
 }
 ?>

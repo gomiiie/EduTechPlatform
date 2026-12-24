@@ -1,3 +1,14 @@
+function setMessage(id, message) {
+    const box = document.getElementById(id);
+    box.innerHTML = message;
+    box.style.color = "red";
+    box.style.fontSize = "0.85rem";
+}
+
+function isInstructor() {
+    return document.getElementById("userTypeSelect").value == "Instructor";
+}
+
 function validSelect() {
     const userType = document.getElementById("userTypeSelect").value;
     const typeE = document.getElementById("typeError");
@@ -10,28 +21,43 @@ function validSelect() {
 }
 
 function validEmail() {
-    const email = document.getElementById("emailBox").value;
-    const emailE = document.getElementById("emailError");
-    if (email === "") {
-        emailE.innerHTML = "Email cannot be empty";
+    const email = document.getElementById("emailBox").value.trim();
+    if (email == "") {
+        setMessage("emailError", "Email cannot be empty");
         return false;
     }
-    if (!email.includes("@") || !email.includes(".com")) {
-        emailE.innerHTML = "Email must contain @ .com domain";
+    if (isInstructor()) {
+        if (email !== email.toLowerCase()) {
+            setMessage("emailError", "Email must be in lowercase letters");
+            return false;
+        }
+        if (!/^[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{3,}$/.test(email)) {
+            setMessage("emailError", "Enter a valid email address (e.g. lipu@email.com)");
+            return false;
+        }
+    } else if (!email.includes("@") || !email.includes(".com")) {
+        setMessage("emailError", "Email must contain @ .com domain");
         return false;
     }
-    emailE.innerHTML = "";
+    setMessage("emailError", "");
     return true;
 }
 
 function validPW() {
     const pw = document.getElementById("pwBox").value;
-    const pwE = document.getElementById("pwError");
     if (pw == "") {
-        pwE.innerHTML = "Password cannot be empty";
+        setMessage("pwError", "Password cannot be empty");
         return false;
     }
-    pwE.innerHTML = "";
+    if (pw.length < 8) {
+        setMessage("pwError", "Password must be at least 8 characters");
+        return false;
+    }
+    if (isInstructor() && (!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw) || !/[^A-Za-z0-9]/.test(pw))) {
+        setMessage("pwError", "Use 1 lowercase, 1 uppercase, 1 number and 1 special character");
+        return false;
+    }
+    setMessage("pwError", "");
     return true;
 }
 

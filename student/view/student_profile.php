@@ -16,7 +16,7 @@
             <a href="dashboard_student.php#courses">My Courses</a>
             <a href="dashboard_student.php#wishlist">Wishlist</a>
             <a href="student_profile.php" class="active">Profile</a>
-            <a href="../../commonui/view/login.php">Logout</a>
+            <a href="../../control/logout_control.php">Logout</a>
         </nav>
         <div id="main">
             <h2>Student Profile</h2>

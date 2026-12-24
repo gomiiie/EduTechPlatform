@@ -1,9 +1,23 @@
 <?php
 include __DIR__ . "/../model/student_db.php";
     session_start();
+
+// do not let the browser keep a copy of logged-in pages
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
 $id = $name = $phone = $dob = $email = "";
 $mydb = new mydb();
 $conobj = $mydb->openConn();
+
+// only a logged-in student can open these pages
+$user = null;
+if (isset($_SESSION["email"])) {
+    $user = $mydb->getUserByEmail($conobj, "user", $_SESSION["email"])->fetch_assoc();
+}
+if (!$user || $user["role"] != "student") {
+    header("Location: ../../commonui/view/login.php");
+    exit;
+}
 
 if (isset($_POST["update_profile"])) {
     $newName = trim($_POST["full_name"] ?? "");

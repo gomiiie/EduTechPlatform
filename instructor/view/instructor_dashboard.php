@@ -1,3 +1,4 @@
+<?php include "../../control/instructor_announcement_control.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +17,7 @@
   <a class="nav-link" href="#quiz-scores"> Quiz Scores </a>
   <a class="nav-link" href="#announcements"> Announcements </a>
  </nav>
- <a class="nav-link" href="../../commonui/view/login.html"> Logout </a>
+ <a class="nav-link" href="../../control/logout_control.php"> Logout </a>
 </header>
 
 <div class="layout">
@@ -25,21 +26,20 @@
 
   <div class="card profile" align="center">
    <div class="avatar">
-    RU
-    <span class="badge"> 3 </span>
+    <?php echo htmlspecialchars(strtoupper(substr($full_name, 0, 1))); ?>
+    <span class="badge"> 4 </span>
    </div>
-   <div class="profile-name"> Rahim Uddin </div>
-   <div class="profile-title"> Senior Web Developer </div>
-   <p> Area of Expertise: Web Development </p>
-   <p> Experience: 8 years </p>
+   <div class="profile-name"> <?php echo htmlspecialchars($full_name); ?> </div>
+   <div class="profile-title"> Instructor </div>
+   <p> <?php echo htmlspecialchars($email); ?> </p>
+   <a class="btn btn-small" href="instructor_profile.php"> Edit Profile </a>
   </div>
 
   <div class="card" id="quick-actions">
    <h3> Quick Actions </h3>
-   <button class="btn" type="button"> Create Course </button>
    <button class="btn" type="button"> Add Lesson </button>
    <button class="btn" type="button"> Create Quiz </button>
-   <a class="btn btn-secondary" href="../../commonui/view/homepage.html"> Go to Home Page </a>
+   <a class="btn btn-secondary" href="../../commonui/view/homepage.php"> Go to Home Page </a>
   </div>
 
  </aside>
@@ -49,7 +49,7 @@
   <span class="anchor" id="overview"></span>
   <div class="card">
    <h2> Instructor Dashboard </h2>
-   <p> Welcome back, Rahim. Here is a summary of your courses, students and quizzes. </p>
+   <p> Welcome back, <?php echo htmlspecialchars($full_name); ?>. Here is a summary of your courses, students and quizzes. </p>
   </div>
 
   <div class="stats">
@@ -74,8 +74,9 @@
   <span class="anchor" id="my-courses"></span>
   <div class="card">
    <h3> My Courses </h3>
+   <p> Search: <input class="field" type="text" id="searchkey" placeholder="Type a title or category" size="30"> </p>
    <div class="table-wrap">
-    <table class="data-table">
+    <table class="data-table" id="course_table">
      <tr>
       <th> Title </th>
       <th> Category </th>
@@ -90,7 +91,7 @@
       <td> 2500 </td>
       <td> 24 </td>
       <td> 120 </td>
-      <td> <button class="btn btn-small" type="button"> Edit </button> <button class="btn btn-small btn-danger" type="button"> Delete </button> </td>
+      <td> <button class="btn btn-small" type="button"> View </button> </td>
      </tr>
      <tr>
       <td> C# Basic </td>
@@ -98,7 +99,7 @@
       <td> 3000 </td>
       <td> 30 </td>
       <td> 95 </td>
-      <td> <button class="btn btn-small" type="button"> Edit </button> <button class="btn btn-small btn-danger" type="button"> Delete </button> </td>
+      <td> <button class="btn btn-small" type="button"> View </button> </td>
      </tr>
      <tr>
       <td> Java Basic </td>
@@ -106,7 +107,7 @@
       <td> 4000 </td>
       <td> 18 </td>
       <td> 60 </td>
-      <td> <button class="btn btn-small" type="button"> Edit </button> <button class="btn btn-small btn-danger" type="button"> Delete </button> </td>
+      <td> <button class="btn btn-small" type="button"> View </button> </td>
      </tr>
      <tr>
       <td> Introduction to Networking </td>
@@ -114,7 +115,7 @@
       <td> 3500 </td>
       <td> 20 </td>
       <td> 42 </td>
-      <td> <button class="btn btn-small" type="button"> Edit </button> <button class="btn btn-small btn-danger" type="button"> Delete </button> </td>
+      <td> <button class="btn btn-small" type="button"> View </button> </td>
      </tr>
     </table>
    </div>
@@ -210,44 +211,55 @@
 
   <span class="anchor" id="announcements"></span>
   <div class="card">
-   <h3> Post an Announcement </h3>
-   <form class="announce-form" action="instructor_dashboard.html" method="post">
+   <h3> <?php echo $edit_id === "" ? "Post an Announcement" : "Edit Announcement"; ?> </h3>
+   <?php if ($message != "") { echo "<p style='color: green;'>" . htmlspecialchars($message) . "</p>"; } ?>
+   <?php foreach ($errors as $error) { echo "<p style='color: red;'>" . htmlspecialchars($error) . "</p>"; } ?>
+   <form class="announce-form" action="instructor_dashboard.php#announcements" method="post">
+    <input type="hidden" name="announce_id" value="<?php echo htmlspecialchars($edit_id); ?>">
     <table align="center">
      <tr>
       <td> <label for="announce_course"> Course *: </label> </td>
       <td>
-       <select class="field" id="announce_course" name="announce_course" required>
+       <select class="field" id="announce_course" name="announce_course" >
         <option value=""> -- Select Course -- </option>
-        <option value="Web Development Basic"> Web Development Basic </option>
-        <option value="C# Basic"> C# Basic </option>
-        <option value="Java Basic"> Java Basic </option>
-        <option value="Introduction to Networking"> Introduction to Networking </option>
+        <?php foreach ($courseList as $c) { ?>
+         <option value="<?php echo $c; ?>" <?php if ($announce_course == $c) { echo "selected"; } ?>> <?php echo $c; ?> </option>
+        <?php } ?>
        </select>
       </td>
      </tr>
      <tr>
       <td> <label for="announce_message"> Message *: </label> </td>
-      <td> <textarea class="field" id="announce_message" name="announce_message" rows="4" cols="50" maxlength="300" required></textarea> </td>
+      <td> <textarea class="field" id="announce_message" name="announce_message" rows="4" cols="50"><?php echo htmlspecialchars($announce_message); ?></textarea> </td>
+      <textarea class="field" id="announce_message" name="announce_message" rows="4" cols="50"><?php echo htmlspecialchars($announce_message); ?></textarea>
      </tr>
     </table>
-    <center>
-<div class="button-row">
-     <input class="btn" type="submit" value="Post Announcement">
-     <input class="btn btn-secondary" type="reset" value="Clear Form">
+    <div class="button-row">
+     <?php if ($edit_id === "") { ?>
+      <input class="btn" type="submit" name="add_announcement" value="Post Announcement">
+      <input class="btn btn-secondary" type="reset" value="Clear Form">
+     <?php } else { ?>
+      <input class="btn" type="submit" name="update_announcement" value="Update Announcement">
+      <a class="btn btn-secondary" href="instructor_dashboard.php#announcements"> Cancel </a>
+     <?php } ?>
     </div>
-</center>
    </form>
   </div>
 
   <div class="card">
    <h3> Recent Announcements </h3>
    <ul class="notice-board">
-    <li> Web Development Basic: Lab 3 is due on Sunday. </li>
-    <li> C# Basic: Quiz 2 will be held in Week 6. </li>
-    <li> Java Basic: New lesson on classes added. </li>
-    <li> Introduction to Networking: Live session on Friday at 8 PM. </li>
-    <li> Web Development Basic: Project groups have been published. </li>
-    <li> C# Basic: Lesson 12 has been updated. </li>
+    <?php if ($announcements->num_rows == 0) { echo "<li> No announcements yet. </li>"; } ?>
+    <?php while ($a = $announcements->fetch_assoc()) { ?>
+     <li>
+      <?php echo htmlspecialchars($a["course"] . ": " . $a["message"]); ?>
+      <a class="btn btn-small" href="instructor_dashboard.php?edit=<?php echo $a["id"]; ?>#announcements"> Edit </a>
+      <form action="instructor_dashboard.php" method="post" style="display:inline" onsubmit="return confirm('Delete this announcement?');">
+       <input type="hidden" name="announce_id" value="<?php echo $a["id"]; ?>">
+       <input class="btn btn-small btn-danger" type="submit" name="delete_announcement" value="Delete">
+      </form>
+     </li>
+    <?php } ?>
    </ul>
   </div>
 
@@ -261,5 +273,6 @@
 
 <a class="btn back-to-top" href="#top"> Back to Top </a>
 
+<script src="../js/instructor_dashboard.js"></script>
 </body>
 </html>
